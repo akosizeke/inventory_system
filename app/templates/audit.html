@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Audit Log</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Timestamp</th>
+            <th>User</th>
+            <th>Action</th>
+            <th>Item SKU</th>
+            <th>Old Qty</th>
+            <th>New Qty</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction.timestamp }}</td>
+                <td>{{ transaction.user }}</td>
+                <td>{{ transaction.action }}</td>
+                <td>{{ transaction.sku }}</td>
+                <td>{{ transaction.old_quantity }}</td>
+                <td>{{ transaction.new_quantity }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">No audit entries.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

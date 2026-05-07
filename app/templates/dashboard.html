@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+<section class="summary-grid">
+    <div class="summary-box">
+        <div class="summary-label">Total Items</div>
+        <div class="summary-value">{{ total_items }}</div>
+    </div>
+    <div class="summary-box">
+        <div class="summary-label">Low Stock Count</div>
+        <div class="summary-value">{{ low_stock_count }}</div>
+    </div>
+    <div class="summary-box">
+        <div class="summary-label">Total Transactions</div>
+        <div class="summary-value">{{ total_transactions }}</div>
+    </div>
+</section>
+
+<h2>Current Inventory</h2>
+<table>
+    <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Name</th>
+            <th>Industry</th>
+            <th>Quantity</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+            <tr>
+                <td>{{ item.sku }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ industry_label(item.industry) }}</td>
+                <td>{{ item.quantity }}</td>
+                <td class="status-{{ item.status|lower }}">{{ item.status }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">No inventory items.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

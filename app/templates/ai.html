@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>AI Recommendations</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Name</th>
+            <th>Current Stock</th>
+            <th>Predicted Demand (7 days)</th>
+            <th>Recommendation</th>
+            <th>Suggested Order Qty</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in recommendations %}
+            <tr>
+                <td>{{ item.sku }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.current_stock }}</td>
+                <td>{{ item.predicted_demand }}</td>
+                <td class="recommendation-{{ item.recommendation|lower }}">{{ item.recommendation }}</td>
+                <td>{{ item.suggested_order_qty }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">No inventory items.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

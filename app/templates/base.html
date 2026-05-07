@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventory System</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <nav class="topnav">
+        <a href="/">Dashboard</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/ai">AI Recommendations</a>
+        <a href="/workflow">Workflow</a>
+        <a href="/reports">Reports</a>
+        <a href="/assistant">Ask Inventory</a>
+        <a href="/audit">Audit Log</a>
+        {% if auth_user %}
+            <a href="/logout">Logout {{ auth_user.username }} ({{ auth_user.role }})</a>
+        {% else %}
+            <a href="/login">Login</a>
+        {% endif %}
+    </nav>
+    <main class="container">
+        {% if message %}
+            <div class="notice">{{ message }}</div>
+        {% endif %}
+        {% if error %}
+            <div class="notice error">{{ error }}</div>
+        {% endif %}
+        {% if not auth_user %}
+            <div class="notice">Login is required for add, edit, delete, sale, and workflow actions.</div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

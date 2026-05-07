@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Login</h1>
+
+<section class="form-section">
+    <form action="/login" method="post">
+        <div class="form-grid sale-grid">
+            <label>
+                Username
+                <input type="text" name="username" required>
+            </label>
+            <label>
+                Password
+                <input type="password" name="password" required>
+            </label>
+        </div>
+        <div class="button-row">
+            <button type="submit">Login</button>
+        </div>
+    </form>
+</section>
+
+<h2>Default Accounts</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Password</th>
+            <th>Role</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>admin</td><td>admin123</td><td>admin</td></tr>
+        <tr><td>manager</td><td>manager123</td><td>manager</td></tr>
+        <tr><td>staff</td><td>staff123</td><td>staff</td></tr>
+        <tr><td>viewer</td><td>viewer123</td><td>viewer</td></tr>
+    </tbody>
+</table>
+{% endblock %}

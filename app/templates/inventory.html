@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Inventory</h1>
+
+{% if edit_item %}
+<section class="form-section">
+    <h2>Edit Item</h2>
+    <form class="inventory-form" action="/inventory/edit/{{ edit_item.sku|urlquote }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-grid">
+            <label>
+                SKU
+                <input type="text" name="sku" value="{{ edit_item.sku }}" required>
+            </label>
+            <label>
+                Name
+                <input type="text" name="name" value="{{ edit_item.name }}" required>
+            </label>
+            <label>
+                Industry
+                <select name="industry" required>
+                    {% for industry in industry_choices %}
+                        <option value="{{ industry.key }}" {% if edit_item.industry == industry.key %}selected{% endif %}>
+                            {{ industry.label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                Quantity
+                <input type="number" name="quantity" min="0" value="{{ edit_item.quantity }}" required>
+            </label>
+            {% for field in all_attribute_fields %}
+                <label class="attribute-field" data-field="{{ field }}">
+                    {{ field|replace("_", " ")|title }}
+                    <input type="text" name="{{ field }}" value="{{ edit_item.attributes.get(field, '') }}">
+                </label>
+            {% endfor %}
+        </div>
+        <div class="button-row">
+            <button type="submit">Save Item</button>
+            <a class="button-link" href="/inventory">Cancel</a>
+        </div>
+    </form>
+</section>
+{% else %}
+<section class="form-section">
+    <h2>Add Item</h2>
+    <form class="inventory-form" action="/inventory/add" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-grid">
+            <label>
+                SKU
+                <input type="text" name="sku" required>
+            </label>
+            <label>
+                Name
+                <input type="text" name="name" required>
+            </label>
+            <label>
+                Industry
+                <select name="industry" required>
+                    {% for industry in industry_choices %}
+                        <option value="{{ industry.key }}">{{ industry.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                Quantity
+                <input type="number" name="quantity" min="0" value="0" required>
+            </label>
+            {% for field in all_attribute_fields %}
+                <label class="attribute-field" data-field="{{ field }}">
+                    {{ field|replace("_", " ")|title }}
+                    <input type="text" name="{{ field }}">
+                </label>
+            {% endfor %}
+        </div>
+        <div class="button-row">
+            <button type="submit">Add Item</button>
+        </div>
+    </form>
+</section>
+{% endif %}
+
+<section class="form-section">
+    <h2>Record Sale</h2>
+    <form action="/inventory/sell" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-grid sale-grid">
+            <label>
+                SKU
+                <select name="sku" required>
+                    {% for item in items %}
+                        <option value="{{ item.sku }}">{{ item.sku }} - {{ item.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                Quantity Sold
+                <input type="number" name="quantity" min="1" value="1" required>
+            </label>
+        </div>
+        <div class="button-row">
+            <button type="submit">Record Sale</button>
+        </div>
+    </form>
+</section>
+
+<h2>Items</h2>
+<table>
+    <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Name</th>
+            <th>Industry</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+            <tr>
+                <td>{{ item.sku }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ industry_label(item.industry) }}</td>
+                <td>{{ item.quantity }}</td>
+                <td class="status-{{ item.status|lower }}">{{ item.status }}</td>
+                <td>
+                    <a class="button-link" href="/inventory/edit/{{ item.sku|urlquote }}">Edit</a>
+                    <form class="inline-form delete-form" action="/inventory/delete/{{ item.sku|urlquote }}" method="post">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button class="danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">No inventory items.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const industryConfigs = {{ industry_configs|tojson }};
+
+function updateAttributeFields(form) {
+    const select = form.querySelector('select[name="industry"]');
+    if (!select) {
+        return;
+    }
+    const config = industryConfigs[select.value];
+    const required = new Set(config.required_fields);
+    const active = new Set(config.required_fields.concat(config.optional_fields));
+
+    form.querySelectorAll('.attribute-field').forEach((field) => {
+        const name = field.dataset.field;
+        const input = field.querySelector('input');
+        const visible = active.has(name);
+        field.style.display = visible ? 'block' : 'none';
+        input.disabled = !visible;
+        input.required = visible && required.has(name);
+    });
+}
+
+document.querySelectorAll('.inventory-form').forEach((form) => {
+    updateAttributeFields(form);
+    form.querySelector('select[name="industry"]').addEventListener('change', () => {
+        updateAttributeFields(form);
+    });
+});
+
+document.querySelectorAll('.delete-form').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+        if (!confirm('Delete this item?')) {
+            event.preventDefault();
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Ask Inventory</h1>
+
+<section class="form-section">
+    <form action="/assistant" method="get">
+        <label>
+            Question
+            <input type="text" name="query" value="{{ query }}" placeholder="Show items likely to go out of stock next week">
+        </label>
+        <div class="button-row">
+            <button type="submit">Ask</button>
+        </div>
+    </form>
+</section>
+
+{% if result %}
+    <h2>{{ result.topic }}</h2>
+    <p>{{ result.answer }}</p>
+    <table>
+        <thead>
+            <tr>
+                {% for column in result.columns %}
+                    <th>{{ column|replace("_", " ")|title }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in result.rows %}
+                <tr>
+                    {% for column in result.columns %}
+                        <td>{{ row.get(column, "") }}</td>
+                    {% endfor %}
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="{{ result.columns|length }}">No matching records.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% endblock %}

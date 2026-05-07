@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Workflow</h1>
+
+<section class="form-section">
+    <h2>Request Stock</h2>
+    <form action="/workflow/request" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-grid">
+            <label>
+                Item
+                <select name="sku" required>
+                    {% for item in items %}
+                        <option value="{{ item.sku }}">{{ item.sku }} - {{ item.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                Quantity
+                <input type="number" name="quantity" min="1" value="1" required>
+            </label>
+            <label>
+                Note
+                <input type="text" name="note">
+            </label>
+        </div>
+        <div class="button-row">
+            <button type="submit">Create Request</button>
+        </div>
+    </form>
+</section>
+
+<h2>Stock Requests</h2>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Status</th>
+            <th>Requested By</th>
+            <th>Approved By</th>
+            <th>Released By</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for request in stock_requests %}
+            <tr>
+                <td>{{ request.id }}</td>
+                <td>{{ request.sku }} {{ request.name }}</td>
+                <td>{{ request.requested_quantity }}</td>
+                <td>{{ request.status }}</td>
+                <td>{{ request.requested_by }}</td>
+                <td>{{ request.approved_by or "" }}</td>
+                <td>{{ request.released_by or "" }}</td>
+                <td>{{ request.created_at }}</td>
+                <td>
+                    {% if request.status == "PENDING" %}
+                        <form class="inline-form" action="/workflow/approve/{{ request.id }}" method="post">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button type="submit">Approve</button>
+                        </form>
+                    {% endif %}
+                    {% if request.status == "APPROVED" %}
+                        <form class="inline-form" action="/workflow/release/{{ request.id }}" method="post">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button type="submit">Release</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">No stock requests.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

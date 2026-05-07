@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+app/inventory.sqlite3
+app/.secret_key

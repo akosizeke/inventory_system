@@ -1,0 +1,193 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111;
+    background: #fff;
+}
+
+.topnav {
+    background: #222;
+    border-bottom: 1px solid #111;
+    padding: 0;
+}
+
+.topnav a {
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-right: 1px solid #555;
+}
+
+.topnav a:hover {
+    background: #444;
+}
+
+.container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1,
+h2 {
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+h2 {
+    margin-top: 24px;
+    font-size: 20px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.summary-box {
+    border: 1px solid #777;
+    padding: 14px;
+    background: #f4f4f4;
+}
+
+.summary-label {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.summary-value {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+th,
+td {
+    border: 1px solid #888;
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #eee;
+}
+
+.form-section {
+    border: 1px solid #888;
+    padding: 14px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.sale-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+label {
+    display: block;
+    font-weight: 600;
+}
+
+input,
+select,
+button,
+.button-link {
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px;
+    border: 1px solid #555;
+    border-radius: 0;
+    background: #fff;
+    color: #111;
+    font: inherit;
+}
+
+button,
+.button-link {
+    display: inline-block;
+    width: auto;
+    min-width: 90px;
+    background: #e6e6e6;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button-link:hover {
+    background: #d8d8d8;
+}
+
+.danger {
+    background: #f2dede;
+    border-color: #9b3333;
+}
+
+.button-row {
+    margin-top: 12px;
+}
+
+.inline-form {
+    display: inline-block;
+    margin-left: 6px;
+}
+
+.inline-form button {
+    margin-top: 0;
+}
+
+.notice {
+    border: 1px solid #226622;
+    background: #e9f4e9;
+    padding: 10px;
+    margin-bottom: 16px;
+}
+
+.notice.error {
+    border-color: #9b3333;
+    background: #f7e8e8;
+}
+
+.status-low,
+.recommendation-reorder {
+    font-weight: 700;
+    color: #9b0000;
+}
+
+.status-ok,
+.recommendation-no_action {
+    color: #145214;
+}
+
+@media (max-width: 760px) {
+    .summary-grid,
+    .form-grid,
+    .sale-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topnav a {
+        display: block;
+        border-right: 0;
+        border-bottom: 1px solid #555;
+    }
+}

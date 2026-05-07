@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Reports</h1>
+
+<h2>Expired or Expiring Items</h2>
+<table>
+    <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Name</th>
+            <th>Quantity</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in expiring_items %}
+            <tr>
+                <td>{{ item.sku }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.expiry_date }}</td>
+                <td>{{ item.expiry_status }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">No expired or expiring items.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Fast-Moving Items</h2>
+<table>
+    <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Name</th>
+            <th>Units Sold</th>
+            <th>Sale Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in fast_moving %}
+            <tr>
+                <td>{{ item.sku }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.units_sold }}</td>
+                <td>{{ item.sale_count }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">No sales recorded yet.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Anomaly Detection</h2>
+<table>
+    <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Units Sold</th>
+            <th>Normal Daily Sales</th>
+            <th>Reason</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in anomalies %}
+            <tr>
+                <td>{{ item.sku }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.date }}</td>
+                <td>{{ item.units_sold }}</td>
+                <td>{{ item.normal_daily_sales }}</td>
+                <td>{{ item.reason }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">No anomalies detected.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Optimization Suggestions</h2>
+<table>
+    <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Name</th>
+            <th>Current Stock</th>
+            <th>Predicted Demand</th>
+            <th>Optimal Stock</th>
+            <th>Action</th>
+            <th>Adjustment</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in optimization %}
+            <tr>
+                <td>{{ item.sku }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.current_stock }}</td>
+                <td>{{ item.predicted_demand }}</td>
+                <td>{{ item.optimal_stock }}</td>
+                <td>{{ item.action }}</td>
+                <td>{{ item.adjustment }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">No optimization suggestions.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
